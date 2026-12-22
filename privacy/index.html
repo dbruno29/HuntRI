@@ -19,9 +19,10 @@ footer{color:var(--mute);font-size:14px;padding-top:30px;padding-bottom:40px;bor
 <h2>2. Location</h2>
 <p>If you allow it, the app uses your phone’s location while the app is open (“While Using the App”). It uses it to:</p>
 <ul>
-<li>show where you are on the map;</li>
+<li>show where you are on the map, and which way the phone faces, with its compass (not saved or sent);</li>
 <li>get tides, wind, weather and water temperature for where you are on the Conditions tab (if you pick a town or a saved spot there, the app asks for that place instead);</li>
 <li>measure distances from you to buildings, the shoreline and saved spots;</li>
+<li>point the way to a place you measure to, with the phone’s compass, after you tap “Start walking to B” (worked out on the phone, not saved);</li>
 <li>mark places and record your steps on a blood trail, when you start one.</li>
 </ul>
 <p><strong>Widgets.</strong> If you add a “Where I am” widget and allow it to use your location, the widget reads your location when it refreshes, including when the app is closed. It sends those coordinates to the National Weather Service and NOAA Tides &amp; Currents to show the weather and tides for where you are. You can remove the widget, or change location access in iPhone Settings &gt; Privacy &amp; Security &gt; Location Services &gt; HuntRI.</p>
@@ -88,7 +89,8 @@ footer{color:var(--mute);font-size:14px;padding-top:30px;padding-bottom:40px;bor
 <li><strong>U.S. Geological Survey elevation services (epqs.nationalmap.gov and elevation.nationalmap.gov).</strong> What it is for: Ground elevation, and the downhill route on a blood trail. What it receives: The map’s center point, and for a blood trail, an area about a mile across around a point rounded to about 300 feet.</li>
 <li><strong>U.S. Geological Survey water map (hydro.nationalmap.gov).</strong> What it is for: The nearest water on a blood trail. What it receives: The same area about a mile across, around the rounded point.</li>
 <li><strong>U.S. Geological Survey imagery (basemap.nationalmap.gov).</strong> What it is for: Aerial photo for offline areas. What it receives: Which map tiles cover an area you chose to save offline.</li>
-<li><strong>Esri ArcGIS Online, hosting RIGIS, NOAA and U.S. Fish and Wildlife Service layers.</strong> What it is for: State and town land, building footprints, property lines, shoreline, refuge units. What it receives: Map area viewed or spot checked.</li>
+<li><strong>U.S. Geological Survey trail map (carto.nationalmap.gov).</strong> What it is for: Trails on national wildlife refuges. What it receives: Map area viewed or saved offline.</li>
+<li><strong>Esri ArcGIS Online, hosting RIGIS, NOAA and U.S. Fish and Wildlife Service layers.</strong> What it is for: State and town land, building footprints, property lines, shoreline, trails, refuge units. What it receives: Map area viewed or spot checked.</li>
 <li><strong>RI DEM GIS server (risegis.ri.gov).</strong> What it is for: Boat ramps, shoreline access, restricted waterfowl areas. What it receives: Map area viewed or spot checked.</li>
 </ul>
 <p>Some of these requests happen without a tap. When you open the app or return to it, any saved spot that was never checked, or was last checked more than 30 days ago, is checked again for nearby buildings. This sends each such spot’s area to the Esri ArcGIS servers listed above. Spots you import are checked the same way. If rare bird notifications are on, the app asks eBird for the state’s list when you open it and in the background. When you start a blood trail or tap “Lost blood trail”, the app asks the U.S. Geological Survey for the water and ground heights around it, and keeps the answer with the trail so the routes work without signal.</p>
@@ -98,7 +100,7 @@ footer{color:var(--mute);font-size:14px;padding-top:30px;padding-bottom:40px;bor
 <p>If you tap Go on a spot and pick Apple Maps, Google Maps or Waze, the app opens that service with the spot’s coordinates. What happens next is covered by that service’s privacy policy.</p>
 <p>If you export spots as a GPX file, the app hands the file to the iPhone share sheet. It goes only where you send or save it.</p>
 <p>If you import a GPX, KML or KMZ file, from Files or by sharing or opening it into the app, the file is read on your phone and its single points become saved spots. The app does not keep the file beyond the temporary copy iOS makes when a file is opened, and sends nothing from it, except that each new spot gets the usual building check described in section 7.</p>
-<p><strong>DEM’s harvest form.</strong> HuntRI does not report a harvest for you and sends nothing to DEM. “Open DEM’s form” opens DEM’s own page (rio.ri.gov) inside the app in Apple’s Safari view, and the app cannot see what you type there. A detail from your tag leaves the app only when you tap it to copy it and paste it into the form yourself. A copied detail stays on that phone’s clipboard and is cleared after 10 minutes. The app does not ask for or store your date of birth, which DEM’s form asks for. What you enter there is covered by DEM’s own policies. HuntRI is not run, approved or endorsed by DEM.</p>
+<p><strong>DEM’s harvest form.</strong> HuntRI does not report a harvest for you and sends nothing to DEM. “Open DEM’s form in Safari” leaves the app and opens DEM’s own page (rio.ri.gov) in Safari, or in the browser your iPhone is set to use. The app cannot see that page or what you type there. If the tag has a number, the button also copies it, ready to paste. Any other detail from your tag is copied only when you tap it, and goes into the form only when you paste it there yourself. A copied detail stays on that phone’s clipboard and is cleared after 10 minutes. The app does not ask for or store your date of birth, which DEM’s form asks for. What you enter there is covered by DEM’s own policies. HuntRI is not run, approved or endorsed by DEM.</p>
 <h2>9. Children</h2>
 <p>The app is not directed to children under 13, and we do not knowingly collect information from anyone, including children.</p>
 <h2>10. Your choices and rights</h2>
