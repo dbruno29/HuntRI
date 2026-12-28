@@ -1,15 +1,166 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HuntRI</title><style>@font-face{font-family:"Bebas Neue";src:url(./fonts/BebasNeue-Regular.ttf)}
-@font-face{font-family:"Big Shoulders Display";font-weight:700;src:url(./fonts/BigShouldersDisplay-Bold.ttf)}
-:root{--bg:#1c1d1f;--card:#26282b;--fg:#ecebe6;--mute:#a9a8a2;--gold:#d4a63a;--line:#3a3c40}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header{border-bottom:1px solid var(--line)}header .in,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
-header .in{display:flex;align-items:center;gap:12px;padding-top:18px;padding-bottom:14px}header svg{width:40px;height:40px}
-.brand{font-family:"Bebas Neue",sans-serif;font-size:34px;letter-spacing:.5px;color:var(--fg);text-decoration:none;line-height:1}
-nav{margin-left:auto;display:flex;gap:18px}nav a{color:var(--mute);text-decoration:none;font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.5px}nav a:hover,nav a[aria-current]{color:var(--gold)}
-h1,h2{font-family:"Big Shoulders Display",sans-serif;font-weight:700;letter-spacing:.3px;line-height:1.15}h1{font-size:40px;margin:32px 0 8px}h2{font-size:26px;margin:34px 0 8px;color:var(--gold)}
-a{color:var(--gold)}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
-.blank{background:#5a4a12;color:#ffe9a8;padding:0 3px;border-radius:3px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:18px 0}
-footer{color:var(--mute);font-size:14px;padding-top:30px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:40px}</style></head><body>
-<header><div class="in"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 70 L6 34 L20 30 L50 50 L80 30 L94 34 Z" fill="#d4a63a"/><circle cx="50" cy="44" r="6" fill="#d4a63a"/></svg><a class="brand" href="./">HuntRI</a><nav><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a><a href="./support/">Support</a></nav></div></header>
-<main><h1>HuntRI</h1><p>A planning aid for hunting in Rhode Island, for iPhone.</p><ul><li><a href="./privacy/">Privacy Policy</a></li><li><a href="./terms/">Terms of Use</a></li><li><a href="./support/">Support</a></li></ul></main><footer>© 2026 David J Bruno II. HuntRI is not made, endorsed or run by any state or federal agency. Font licenses: <a href="./fonts/BebasNeue-OFL.txt">Bebas Neue</a>, <a href="./fonts/BigShouldersDisplay-OFL.txt">Big Shoulders Display</a> (SIL Open Font License 1.1).</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HuntRI: the hunting map for Rhode Island</title>
+<meta name="description" content="See how far you are from the nearest mapped building, what is in season in Rhode Island, and when legal light ends. Free to download.">
+<link rel="canonical" href="https://huntri.net/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://huntri.net/"><meta property="og:title" content="HuntRI: the hunting map for Rhode Island"><meta property="og:description" content="See how far you are from the nearest mapped building, what is in season in Rhode Island, and when legal light ends. Free to download."><meta property="og:image" content="https://huntri.net/photo/1-2000.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:BN;src:url(fonts/BebasNeue-Regular.ttf);font-display:swap}
+@font-face{font-family:BS;font-weight:700;src:url(fonts/BigShouldersDisplay-Bold.ttf);font-display:swap}
+@font-face{font-family:BS;font-weight:800;src:url(fonts/BigShouldersDisplay-ExtraBold.ttf);font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body[data-style="1"]{color-scheme:dark;--bg:#151713;--alt:#1c1f1a;--ink:#f3f2ec;--soft:#b3b5aa;--line:#34382f;--mark:#ffc53a}
+body[data-style="2"]{color-scheme:light;--bg:#ffffff;--alt:#f4f4f0;--ink:#1a1d18;--soft:#565b50;--line:#dcddd5;--mark:#7a5700}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}a{color:inherit}
+h1,h2,h3{font-family:BS,"Arial Narrow",sans-serif;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(46px,6.3vw,84px);line-height:.98;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4vw,52px);line-height:1.04}
+h3{font-size:24px;line-height:1.2;font-weight:700}
+:focus-visible{outline:3px solid #3fa9ff;outline-offset:3px;border-radius:4px}
+.in{max-width:1200px;margin:auto;padding-inline:max(5vw,18px)}
+.sec{padding-block:clamp(64px,9vw,128px)}.alt{background:var(--alt)}
+.sub{color:var(--soft);font-size:19px;max-width:36em;margin-top:16px}
+/* hero */
+.hero{position:relative;color:#fff;background:#151713;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0e0ad1,#0c0e0a8a 42%,#0c0e0a00 72%),linear-gradient(#0c0e0a99,#0c0e0a00 22%,#0c0e0a00 72%,#0c0e0a80)}
+.hero>.in{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:30px;padding-block:20px}
+.logo{display:flex;align-items:center;gap:10px;font:400 32px/1 BN,Impact,sans-serif;letter-spacing:.02em;text-decoration:none;margin-right:auto}.logo svg{width:40px;height:40px}
+header nav{display:flex;gap:28px}nav a{font-size:16px;font-weight:500;text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:8px 26px;border-radius:10px;background:#ffc53a;color:#151713;font-weight:650;font-size:17px;line-height:1.2;text-decoration:none}.btn:hover{background:#ffd368}
+header .btn{min-height:44px;padding:6px 18px;font-size:15px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,90px);align-items:center;padding-block:clamp(20px,3vw,36px) clamp(48px,6vw,80px)}
+.lay .sub{color:#eceae2;font-size:clamp(18px,1.7vw,21px);max-width:29em;margin-bottom:30px}
+.act{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}.act a:not(.btn){text-underline-offset:6px;padding-block:12px}
+.fine{font-size:15px;color:#dddbd1;margin-top:18px}
+/* phone */
+.ph{width:var(--w);padding:calc(var(--w)*.024);border-radius:calc(var(--w)*.15);background:#0a0b09;box-shadow:0 0 0 1px #5d6157,0 24px 60px #00000059}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:660/1435;border-radius:calc(var(--w)*.128)}
+.hero .ph{--w:clamp(236px,22.5vw,290px)}
+/* facts */
+.facts{border-bottom:1px solid var(--line)}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:38px}
+.facts dt{font:800 40px/1 BS,"Arial Narrow",sans-serif}.facts dd{color:var(--soft);font-size:15.5px;line-height:1.45;margin-top:8px;max-width:17em}
+.facts div{display:flex;flex-direction:column}
+/* chapters */
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,7vw,110px);align-items:center}
+.ch+.ch{margin-top:clamp(80px,10vw,150px)}
+.ch:nth-of-type(even) .pair{order:-1}
+.ch:nth-of-type(even){grid-template-columns:auto minmax(0,1fr)}
+.pair{display:flex;gap:26px;align-items:flex-start}.pair .ph{--w:clamp(190px,20vw,250px)}.pair .ph+.ph{margin-top:56px}
+.ch ul{margin-top:26px}.ch li{padding-block:18px;border-top:1px solid var(--line)}.ch li p{color:var(--soft);margin-top:4px;max-width:34em}
+.ch li div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.tag{flex:none;font-size:14px;color:var(--soft)}.tag.fr{color:var(--mark);font-weight:650}
+/* plan */
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th,td{padding:15px 12px;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:middle}
+th:first-child,td:first-child{padding-left:0}
+td:not(:first-child),thead th:not(:first-child){text-align:center;width:22%}
+thead th{vertical-align:bottom;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+thead b{display:block;font:800 27px/1.1 BS,"Arial Narrow",sans-serif}thead span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:6px}
+td svg{width:20px;height:20px;display:inline-block;vertical-align:middle;stroke:var(--mark);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.no{color:var(--soft);opacity:.6}
+.note{color:var(--soft);font-size:15.5px;margin-top:22px;max-width:48em}
+/* questions + check */
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px clamp(32px,7vw,110px)}
+.two+.two{margin-top:clamp(64px,8vw,110px)}
+.two .txt{color:var(--soft)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:18px;font-weight:600;font-size:18px;line-height:1.35}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{color:var(--soft);padding-bottom:22px;max-width:40em}
+/* end + footer */
+.end{position:relative;color:#fff;background:#151713;overflow:hidden;padding-block:clamp(110px,15vw,210px)}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0e0a59,#0c0e0a80)}
+.end .in{position:relative;z-index:1}.end p{font-size:19px;margin:14px 0 28px}
+footer{background:#101210;color:#a9aba0;font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:36px;padding-block:56px 40px}
+footer .logo{color:#fff;margin:0 0 12px}footer b{color:#fff;font-weight:600;display:block;margin-bottom:6px}
+footer li a{display:inline-block;padding-block:7px;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.legal{border-top:1px solid #2b2e28;padding-block:24px 48px;font-size:13.5px;line-height:1.6}.legal p+p{margin-top:8px}
+@media(max-width:900px){
+.ch,.ch:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.ch:nth-of-type(even) .pair{order:0}.pair{justify-content:center}
+.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.cols>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){
+header nav{display:none}header{padding-block:14px}
+.lay{grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:28px;gap:44px}.lay>div:first-child{width:100%}
+.hero::after{background:linear-gradient(#0c0e0ab8,#0c0e0a99 45%,#0c0e0a26)}
+.pair{gap:14px}.pair .ph{--w:min(44vw,230px)}.pair .ph+.ph{margin-top:32px}
+.two{grid-template-columns:minmax(0,1fr)}
+th,td{padding:13px 6px}thead b{font-size:21px}thead span{font-size:13px}td:not(:first-child),thead th:not(:first-child){width:25%}td:first-child{font-size:16px;line-height:1.4}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:44px}}
+</style>
+</head>
+<body data-style="1">
+<main>
+<section class="hero" id="top"><img class="bg" id="top-photo" src="photo/1-2000.jpg" srcset="photo/1-1000.jpg 1000w,photo/1-2000.jpg 2000w" sizes="100vw" alt="">
+<div class="in">
+<header><a class="logo" href="#top"><svg viewBox="4 22 92 56" aria-hidden="true"><path fill="#ffc53a" d="M50 70 L6 34 L20 30 L50 50 L80 30 L94 34 Z M44 44 A6 6 0 1 1 56 44 A6 6 0 1 1 44 44 Z"/></svg>HuntRI</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#plan">Pricing</a><a href="#questions">Questions</a><a href="support/">Support</a></nav><a class="btn" href="https://apps.apple.com/us/app/huntri/id6851376357">Get the app</a></header>
+<div class="lay"><div><h1>The hunting map for Rhode Island</h1>
+<p class="sub">See how far you are from the nearest mapped building, what is in season, and when legal light ends.</p>
+<div class="act"><a class="btn" href="https://apps.apple.com/us/app/huntri/id6851376357">Get it on the App Store</a><a href="#features">See what it does</a></div>
+<p class="fine">Free to download, for iPhone and Mac.</p></div>
+<div class="ph"><img src="img/zones-11.jpg" alt="HuntRI map with red zones around buildings and yellow outlines on state land"></div></div>
+</div></section>
+
+<section class="facts"><div class="in"><dl>
+<div><dt>500 ft</dt><dd>zones for firearms around mapped buildings, and 200 ft for archery</dd></div>
+<div><dt>11</dt><dd>kinds of game, with season dates, bag limits and legal weapons</dd></div>
+<div><dt>39</dt><dd>cities and towns with their own wind and weather forecast</dd></div>
+<div><dt>No ads</dt><dd>and no tracking. There is no HuntRI server.</dd></div></dl></div></section>
+
+<section class="sec" id="features"><div class="in">
+<article class="ch"><div><h2>Know the rules before you go</h2><ul><li><div><h3>Seasons and limits</h3><span class="tag fr">Free</span></div><p>Dates, bag limits and legal weapons, listed for the spot you tap.</p></li><li><div><h3>Shooting hours</h3><span class="tag fr">Free</span></div><p>When legal light starts and ends for the game you are after, with a countdown.</p></li><li><div><h3>Weather alerts and hunt plan</h3><span class="tag fr">Free</span></div><p>National Weather Service alerts for Rhode Island, and a hunt plan card to share with someone at home.</p></li></ul></div><div class="pair"><div class="ph"><img src="img/seasons.jpg" alt="Deer seasons with open and closed dates" width="660" height="1435" loading="lazy"></div><div class="ph"><img src="img/safety.jpg" alt="Weather alerts for Rhode Island" width="660" height="1435" loading="lazy"></div></div></article>
+<article class="ch"><div><h2>Plan around wind and tide</h2><ul><li><div><h3>Wind and weather</h3><span class="tag">Yearly plan</span></div><p>An hourly forecast for the next 5 days, for your spot or any Rhode Island town.</p></li><li><div><h3>Tides</h3><span class="tag">Yearly plan</span></div><p>The next high and low water, beside the legal shooting hours.</p></li><li><div><h3>Wind at your stand</h3><span class="tag">Yearly plan</span></div><p>Which way your stand or blind faces, compared with the wind.</p></li></ul></div><div class="pair"><div class="ph"><img src="img/wind.jpg" alt="Hourly wind and weather" width="660" height="1435" loading="lazy"></div><div class="ph"><img src="img/tide.jpg" alt="Shooting hours and tide times" width="660" height="1435" loading="lazy"></div></div></article>
+<article class="ch"><div><h2>Find the way in</h2><ul><li><div><h3>Hunting land</h3><span class="tag">Yearly plan</span></div><p>State land that DEM lists for hunting, refuge hunt units, trails, boat ramps and shoreline access.</p></li><li><div><h3>On foot</h3><span class="tag">Yearly plan</span></div><p>The distance between two points, then guidance along mapped trails where there are any.</p></li><li><div><h3>By boat</h3><span class="tag">Yearly plan</span></div><p>A suggested way for your draft and the tide, from NOAA charts and a 2014 NOAA survey. Not for navigation.</p></li></ul></div><div class="pair"><div class="ph"><img src="img/walk-11.jpg" alt="A walking way along trails to a blind" width="660" height="1435" loading="lazy"></div><div class="ph"><img src="img/boat-11.jpg" alt="A way by boat drawn through a salt pond" width="660" height="1435" loading="lazy"></div></div></article>
+<article class="ch"><div><h2>Stay on it in the field</h2><ul><li><div><h3>Track your deer</h3><span class="tag">Yearly plan</span></div><p>Mark the shot and each sign, record your steps and work a search grid.</p></li><li><div><h3>Lock Screen countdown</h3><span class="tag">Yearly plan</span></div><p>See when legal light ends without opening the app.</p></li><li><div><h3>Back to the truck</h3><span class="tag fr">Free</span></div><p>A recorded walk from your truck, so the app can show the way back.</p></li></ul></div><div class="pair"><div class="ph"><img src="img/trail-11.jpg" alt="Blood trail with numbered marks and a search grid" width="660" height="1435" loading="lazy"></div><div class="ph"><img src="img/lock-11.jpg" alt="Lock Screen with a countdown to the end of legal light" width="660" height="1435" loading="lazy"></div></div></article>
+</div></section>
+
+<section class="sec alt" id="plan"><div class="in"><h2>Free to use. More with the yearly plan.</h2>
+<p class="sub">New subscribers can try everything free for 14 days.</p>
+<table><thead><tr><th scope="col"><span>What you get</span></th><th scope="col"><b>Free</b><span>No time limit</span></th><th scope="col"><b>Yearly</b><span>$24.99 a year after 14 free days</span></th></tr></thead><tbody>
+<tr><td>Zones around mapped buildings</td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Saved spots with photos, notes and a hunt log</td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Seasons, bag limits, rules and town closures</td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Legal shooting hours with a countdown</td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Weather alerts, hunt plan card and the way back to your truck</td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Import and export of spots as GPX</td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Hunting land, refuge hunt units, trails and boat ramps</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Wind, tides, radar, moon and the 5-day forecast</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Wind on the map and at your stand</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Walking guidance and the closest listed public way to the shore</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Water depth and ways by boat, not for navigation</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Blood trails, search grid and tags</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Shot counter, offline areas and share cards</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+<tr><td>Lock Screen countdown</td><td><span class="no" role="img" aria-label="Not included">–</span></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M4 13l5 5L20 6"/></svg></td></tr>
+</tbody></table>
+<p class="note">When the 14 days end, your Apple account is charged the yearly price, and the plan renews every year until you cancel. To avoid a charge, cancel at least 24 hours before the 14 days or the year ends. Without the plan, everything in the Free column keeps working.</p></div></section>
+
+<section class="sec" id="questions"><div class="in">
+<div class="two"><h2>Common questions</h2><div>
+<details open><summary>Does HuntRI tell me where hunting is legal?</summary><p>No. No color, ring, layer or label in the app means a place is legal to hunt or that you have permission to be there. Always check the current Rhode Island DEM regulations and posted signs.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Signing in with Apple is optional. It backs up your spots, marked buildings and hunt log to your own iCloud account.</p></details>
+<details><summary>Does it work without signal?</summary><p>Areas you save ahead of time still work without signal. Saving areas is part of the yearly plan. Live weather, tides and radar need a connection.</p></details>
+<details><summary>Can I use the way by boat to navigate?</summary><p>No. Water depth and the way by boat are not for navigation. They come from NOAA charts and a 2014 NOAA laser survey, and sandbars move. Watch the water and carry official charts.</p></details>
+<details><summary>How do I cancel?</summary><p>On your iPhone, open Settings, tap your name, then Subscriptions, then HuntRI, and tap Cancel Subscription. Deleting the app does not cancel the plan.</p></details></div></div>
+<div class="two"><h2>Check before you hunt</h2><p class="txt">HuntRI is a planning aid. Building data can miss houses, and land lines, trails and the tide line are approximate. Water depths and ways by boat are not for navigation: charts and surveys can be old, and sandbars move. Always check posted signs, the current RI DEM regulations and the landowner before you hunt.</p></div>
+</div></section>
+
+<section class="end"><img class="bg" id="low-photo" src="photo/2-2000.jpg" srcset="photo/2-1000.jpg 1000w,photo/2-2000.jpg 2000w" sizes="100vw" loading="lazy" alt=""><div class="in"><h2>Plan your next hunt with HuntRI</h2><p>Free to download, for iPhone and Mac.</p><a class="btn" href="https://apps.apple.com/us/app/huntri/id6851376357">Get it on the App Store</a></div></section>
+</main>
+<footer><div class="in"><div class="cols">
+<div><a class="logo" href="#top"><svg viewBox="4 22 92 56" aria-hidden="true"><path fill="#ffc53a" d="M50 70 L6 34 L20 30 L50 50 L80 30 L94 34 Z M44 44 A6 6 0 1 1 56 44 A6 6 0 1 1 44 44 Z"/></svg>HuntRI</a><p>The hunting map for Rhode Island.</p></div>
+<div><b>App</b><ul><li><a href="#features">Features</a></li><li><a href="#plan">Pricing</a></li><li><a href="https://apps.apple.com/us/app/huntri/id6851376357">App Store</a></li></ul></div>
+<div><b>Help</b><ul><li><a href="support/">Support</a></li><li><a href="#questions">Questions</a></li><li><a href="mailto:huntriquestions@gmail.com">huntriquestions@<wbr>gmail.com</a></li></ul></div>
+<div><b>Legal</b><ul><li><a href="privacy/">Privacy Policy</a></li><li><a href="terms/">Terms of Use</a></li></ul></div></div>
+<div class="legal"><p>© 2026 David J Bruno II. HuntRI is not made, endorsed or run by any state or federal agency. Map and weather data: RIGIS, RI DEM, NOAA, the National Weather Service, USGS and Apple Maps. Apple, iPhone, Mac and App Store are trademarks of Apple Inc.</p><p>Photos, public domain: Steve Hillebrand/USFWS, Chincoteague refuge, Virginia; Bri Benvenuti/USFWS, Rachel Carson refuge, Maine.</p><p>Font licenses: <a href="fonts/BebasNeue-OFL.txt">Bebas Neue</a>, <a href="fonts/BigShouldersDisplay-OFL.txt">Big Shoulders Display</a>.</p></div></div></footer>
+
+</body>
+</html>
